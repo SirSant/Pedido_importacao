@@ -4,11 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Tag do release que receberá o instalador/pacote (ex.: V1.0.0)"
+        description: "Tag do release que receberá o pacote (ex.: V1.0.0)"
         required: false
         default: "V1.0.0"
         type: string
   push:
+    branches:
+      - main
+    paths:
+      - "pedidos_compra_venda.py"
+      - "aviso_cliente.png"
+      - "requirements*.txt"
+      - "AutopedidoWinner.spec"
+      - ".github/workflows/build-windows.yml"
     tags:
       - "V*"
       - "v*"
@@ -52,8 +60,8 @@ jobs:
           if-no-files-found: error
 
       - name: Attach package to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          tag_name: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'V1.0.0' }}
           files: AutopedidoWinner-Windows.zip
