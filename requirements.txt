@@ -1,6 +1,5 @@
-# Dependências do AutopedidoWinner
+# Dependências necessárias para executar o AutopedidoWinner no Windows
 PyAutoGUI
 Pillow
 openpyxl
 opencv-python
-pyinstaller
