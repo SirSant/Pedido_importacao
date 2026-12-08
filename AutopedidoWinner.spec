@@ -1,14 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_all
 
 project_dir = Path(SPECPATH)
+cv2_datas, cv2_binaries, cv2_hiddenimports = collect_all("cv2")
 
 a = Analysis(
-    ["pedidos_compra_venda.py"],
+    [str(project_dir / "pedidos_compra_venda.py")],
     pathex=[str(project_dir)],
-    binaries=[],
-    datas=[("aviso_cliente.png", ".")],
-    hiddenimports=["PIL", "PIL.Image", "cv2", "openpyxl", "pyautogui"],
+    binaries=cv2_binaries,
+    datas=[(str(project_dir / "aviso_cliente.png"), ".")] + cv2_datas,
+    hiddenimports=[
+        "PIL",
+        "PIL.Image",
+        "openpyxl",
+        "pyautogui",
+    ] + cv2_hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
