@@ -1,0 +1,6 @@
+# Dependências do AutopedidoWinner
+PyAutoGUI
+Pillow
+openpyxl
+opencv-python
+pyinstaller
