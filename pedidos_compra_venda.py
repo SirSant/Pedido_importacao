@@ -565,10 +565,18 @@ def verificar_aviso_cliente():
 
     while executando and time.monotonic() < limite:
 
-        aviso = pyautogui.locateOnScreen(
-            imagem_referencia,
-            confidence=0.85
-        )
+        try:
+            aviso = pyautogui.locateOnScreen(
+                imagem_referencia,
+                confidence=0.85
+            )
+        except Exception as erro:
+            # Algumas versões do PyAutoGUI/PyScreeze lançam
+            # ImageNotFoundException quando o aviso não está na tela.
+            if erro.__class__.__name__ == "ImageNotFoundException":
+                aviso = None
+            else:
+                raise
 
         if aviso is not None:
             registrar_log(

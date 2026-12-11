@@ -1,0 +1,3 @@
+# Dependências para gerar o executável do Windows
+-r requirements.txt
+pyinstaller
